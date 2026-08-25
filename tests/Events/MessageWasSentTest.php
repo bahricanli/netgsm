@@ -3,18 +3,19 @@
 namespace NotificationChannels\JetSMS\Test\Events;
 
 use Mockery as M;
+use NotificationChannels\Netgsm\Test\TestCase;
 use BahriCanli\Netgsm\ShortMessage;
 use NotificationChannels\Netgsm\Events\MessageWasSent;
 use BahriCanli\Netgsm\Http\Responses\NetgsmResponseInterface;
 
-class MessageWasSentTest extends \PHPUnit_Framework_TestCase
+class MessageWasSentTest extends TestCase
 {
-    public function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
     }
 
-    public function tearDown()
+    protected function tearDown(): void
     {
         M::close();
 

@@ -10,7 +10,7 @@ use NotificationChannels\Netgsm\NetgsmChannel;
 use BahriCanli\Netgsm\Http\Responses\NetgsmResponseInterface;
 use NotificationChannels\Netgsm\Exceptions\CouldNotSendNotification;
 
-class NetgsmChannelTest extends \PHPUnit_Framework_TestCase
+class NetgsmChannelTest extends TestCase
 {
     /**
      * @var NetgsmChannel
@@ -22,7 +22,7 @@ class NetgsmChannelTest extends \PHPUnit_Framework_TestCase
      */
     private $responseInterface;
 
-    public function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -30,7 +30,7 @@ class NetgsmChannelTest extends \PHPUnit_Framework_TestCase
         $this->responseInterface = M::mock(NetgsmResponseInterface::class);
     }
 
-    public function tearDown()
+    protected function tearDown(): void
     {
         parent::tearDown();
     }
