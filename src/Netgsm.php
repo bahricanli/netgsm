@@ -22,4 +22,15 @@ class Netgsm extends Facade
     {
         return 'netgsm-sms';
     }
+
+    /**
+     * The underlying service is final and cannot be mocked by Mockery,
+     * so facade mocks (shouldReceive / spy) are built without a class.
+     *
+     * @return string|null
+     */
+    protected static function getMockableClass()
+    {
+        return null;
+    }
 }
