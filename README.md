@@ -1,18 +1,24 @@
-# Netgsm Notification Channel For Laravel 5.3
+# Netgsm Notification Channel For Laravel
 
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/bahricanli/Netgsm.svg?style=flat-square)](https://packagist.org/packages/bahricanli/Netgsm)
 [![Software License](https://img.shields.io/badge/license-MIT-brightgreen.svg?style=flat-square)](LICENSE.md)
-[![Build Status](https://img.shields.io/travis/bahricanli/Netgsm/master.svg?style=flat-square)](https://travis-ci.org/bahricanli/Netgsm)
+[![Tests](https://img.shields.io/github/actions/workflow/status/bahricanli/netgsm/tests.yml?branch=master&style=flat-square&label=tests)](https://github.com/bahricanli/netgsm/actions/workflows/tests.yml)
 [![StyleCI](https://styleci.io/repos/74304440/shield?branch=master)](https://styleci.io/repos/74304440)
 [![SensioLabsInsight](https://img.shields.io/sensiolabs/i/ce5f111f-1be4-4848-a87d-7b2570d153d4.svg?style=flat-square)](https://insight.sensiolabs.com/projects/ce5f111f-1be4-4848-a87d-7b2570d153d4)
 [![Quality Score](https://img.shields.io/scrutinizer/g/bahricanli/Netgsm.svg?style=flat-square)](https://scrutinizer-ci.com/g/bahricanli/Netgsm)
 [![Code Coverage](https://img.shields.io/scrutinizer/coverage/g/bahricanli/Netgsm/master.svg?style=flat-square)](https://scrutinizer-ci.com/g/bahricanli/Netgsm/?branch=master)
 [![Total Downloads](https://img.shields.io/packagist/dt/bahricanli/Netgsm.svg?style=flat-square)](https://packagist.org/packages/bahricanli/Netgsm)
 
-This package makes it easy to send notifications using [Netgsm](http://www.Netgsm.com) with Laravel 5.3.
+This package makes it easy to send notifications using [Netgsm](http://www.Netgsm.com) with Laravel 8 - 13.
+
+## Requirements
+
+- PHP 7.4 or higher (tested up to PHP 8.4)
+- Laravel 8.x, 9.x, 10.x, 11.x, 12.x or 13.x
 
 ## Contents
 
+- [Requirements](#requirements)
 - [Installation](#installation)
     - [Setting up the Netgsm service](#setting-up-the-Netgsm-service)
 - [Usage](#usage)
@@ -31,10 +37,11 @@ This package makes it easy to send notifications using [Netgsm](http://www.Netgs
 You can install this package via composer:
 
 ``` bash
-composer require bahricanli/Netgsm
+composer require bahricanli/netgsm
 ```
 
-Next add the service provider to your `config/app.php`:
+The service provider and the `Netgsm` alias are registered automatically via Laravel's package auto-discovery.
+If you have disabled auto-discovery, register them manually:
 
 ```php
 /*
@@ -44,8 +51,7 @@ Next add the service provider to your `config/app.php`:
 NotificationChannels\Netgsm\NetgsmServiceProvider::class,
 ```
 
-Register the Netgsm alias to your application.
-This registration is not optional because the channel itself uses this very alias.
+The alias is required because the channel itself uses it:
 
 ```php
 'Netgsm' => NotificationChannels\Netgsm\Netgsm::class,
@@ -58,7 +64,7 @@ configuration to your `config/services.php` file:
                                                                      
 ```php
 ...
-    'Netgsm' => [
+    'netgsm' => [
         'client'     => 'http', // or xml
         'http'       => [
             'endpoint' => 'https://service.jetsms.com.tr/SMS-Web/HttpSmsSend',
