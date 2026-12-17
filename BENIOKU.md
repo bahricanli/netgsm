@@ -1,7 +1,7 @@
 # Laravel için Netgsm Bildirim Kanalı
 
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/bahricanli/Netgsm.svg?style=flat-square)](https://packagist.org/packages/bahricanli/Netgsm)
-[![Software License](https://img.shields.io/badge/license-MIT-brightgreen.svg?style=flat-square)](LISANS.md)
+[![Software License](https://img.shields.io/badge/license-MIT-brightgreen.svg?style=flat-square)](LICENSE.md)
 [![Tests](https://img.shields.io/github/actions/workflow/status/bahricanli/netgsm/tests.yml?branch=master&style=flat-square&label=tests)](https://github.com/bahricanli/netgsm/actions/workflows/tests.yml)
 [![Total Downloads](https://img.shields.io/packagist/dt/bahricanli/Netgsm.svg?style=flat-square)](https://packagist.org/packages/bahricanli/Netgsm)
 

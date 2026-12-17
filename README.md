@@ -11,6 +11,8 @@
 
 This package makes it easy to send notifications using [Netgsm](http://www.Netgsm.com) with Laravel 8 - 13.
 
+🇹🇷 Türkçe dokümantasyon: [BENIOKU](BENIOKU.md)
+
 ## Requirements
 
 - PHP 7.4 or higher (tested up to PHP 8.4)
@@ -166,7 +168,7 @@ Netgsm::sendShortMessages([[
 ]]);
 ```
 
-see: [Netgsm-php](https://github.com/erdemkeren/Netgsm-php) documentation for more information.
+see: [Netgsm-php](https://github.com/bahricanli/netgsm-php) documentation for more information.
 
 ### Available events
 

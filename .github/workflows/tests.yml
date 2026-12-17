@@ -26,6 +26,8 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           coverage: none
+      # Laravel 8-11 are end-of-life and have published advisories; do not let Composer refuse to install them.
+      - run: composer config --global policy.advisories.block false
       - run: composer require --dev --no-interaction --no-update "orchestra/testbench:${{ matrix.testbench }}"
       - run: composer update --prefer-dist --no-interaction
       - run: composer test
