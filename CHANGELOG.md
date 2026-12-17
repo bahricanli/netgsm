@@ -2,6 +2,12 @@
 
 All notable changes to `Netgsm` will be documented in this file
 
+## 1.1.1
+
+- Fixes the test suite on PHP 8.4 / PHPUnit 10+ (the `Netgsm` facade can now be mocked although the underlying service is `final`; `phpunit.xml.dist` no longer uses removed options).
+- Adds PHP 8.4 to the CI matrix and lets CI install end-of-life Laravel versions.
+- Updates the README for Laravel 8 - 13 and adds a Turkish version (`BENIOKU.md`).
+
 ## 1.1.0
 
 - Adds the `v3` client (`services.netgsm.client = 'v3'`) for the Netgsm SMS API v3 (HTTPS, Bearer token, cached in the Laravel cache). Requires `bahricanli/netgsm-php` ^1.1.
