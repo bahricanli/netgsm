@@ -1,6 +1,6 @@
 {
     "name": "bahricanli/netgsm",
-    "version": "1.0.3",
+    "version": "1.1.0",
     "description": "Sends SMS using Netgsm API",
     "homepage": "https://github.com/bahricanli/netgsm",
     "type": "library",
@@ -21,7 +21,7 @@
     ],
     "require": {
         "php": "^7.4 || ^8.0",
-        "bahricanli/netgsm-php": "^1.0",
+        "bahricanli/netgsm-php": "^1.1",
         "illuminate/notifications": "^8.0 || ^9.0 || ^10.0 || ^11.0 || ^12.0 || ^13.0",
         "illuminate/queue": "^8.0 || ^9.0 || ^10.0 || ^11.0 || ^12.0 || ^13.0",
         "illuminate/support": "^8.0 || ^9.0 || ^10.0 || ^11.0 || ^12.0 || ^13.0"
