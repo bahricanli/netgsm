@@ -54,6 +54,17 @@ class NetgsmServiceProvider extends ServiceProvider
                     $client = new Clients\NetgsmHttpClient(
                         new Client(['timeout' => $timeout]), $endpoint, $username, $password, $originator);
                     break;
+                case 'v3':
+                    $client = new Clients\NetgsmV3Client(
+                        new Client(['timeout' => config('services.netgsm.timeout', 30)]),
+                        config('services.netgsm.api_key'),
+                        $originator,
+                        config('services.netgsm.base_url'),
+                        config('services.netgsm.auth_url'),
+                        new CacheTokenStore(),
+                        config('services.netgsm.encoding', 'DEFAULT')
+                    );
+                    break;
                 case 'xml':
                     $endpoint = config('services.netgsm.xml.endpoint');
                     $client = new Clients\NetgsmXmlClient($endpoint, $username, $password, $originator);

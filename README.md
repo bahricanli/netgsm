@@ -74,6 +74,27 @@ configuration to your `config/services.php` file:
 ...
 ```
 
+### Netgsm SMS API v3 (HTTPS, Bearer token)
+
+The old HTTP/XML APIs (usercode + password) are being shut down by Netgsm. Use the v3 client:
+
+```php
+    'netgsm' => [
+        'client'     => 'v3',
+        'api_key'    => env('NETGSM_API_KEY'), // Abonelik Islemleri > Alt Kullanici Hesaplari > API Anahtari
+        'originator' => env('NETGSM_ORGINATOR'), // Registered sender, case sensitive.
+        'encoding'   => 'DEFAULT', // or TURKISH, UNICODE
+        'timeout'    => 30,
+        // 'base_url' => 'https://ext-api.netgsm.com.tr', // optional
+        // 'auth_url' => 'https://ext-api.netgsm.com.tr', // optional
+    ],
+```
+
+The access token is fetched with the API key, cached in the Laravel cache
+(shared by all workers, renewed under a lock) and renewed once after a 401.
+`$response->isSuccessful()` is true when at least one recipient was accepted;
+otherwise `statusCode()` holds the API error code and `message()` the detail.
+
 ## Usage
 
 Now you can use the channel in your via() method inside the notification:
